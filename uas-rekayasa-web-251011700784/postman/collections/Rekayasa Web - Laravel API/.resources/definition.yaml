@@ -1,0 +1,14 @@
+$kind: collection
+description: Kumpulan request untuk Register, Login, Logout, dan CRUD User. Atur environment Rekayasa Web - Local lalu jalankan request sesuai urutan. Token dan ID user dibuat otomatis dari response.
+variables:
+  baseUrl: http://127.0.0.1:8000
+  token: ""
+  userId: ""
+  testEmail: postman@example.com
+  testPassword: Password123!
+auth:
+  - id: 953153b2-98b3-443e-9216-882932004a3b
+    type: bearer
+    name: bearer auth
+    credentials:
+      token: "{{token}}"

@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/users"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "User Baru",
+      "email": "userbaru@example.com",
+      "password": "Password123!",
+      "phone": "081234567890",
+      "address": "Jakarta",
+      "role": "user"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('User dibuat (201)', function () { pm.response.to.have.status(201); });
+      const json = pm.response.json();
+      if (json.data && json.data.id) pm.collectionVariables.set('userId', String(json.data.id));
+    language: text/javascript
+order: 2000

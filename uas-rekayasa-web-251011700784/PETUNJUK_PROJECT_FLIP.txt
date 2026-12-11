@@ -1,0 +1,46 @@
+PROJECT REKAYASA WEB - COMPANY PROFILE PT FLIP
+
+PENTING: Ekstrak ZIP ini, lalu buka folder project-rekayasa web di VS Code.
+Jangan menimpa folder project lama sebelum membuat salinan cadangan.
+
+JALANKAN DI LARAGON / TERMINAL:
+1. Pastikan PHP 8.3+ dan Composer tersedia.
+2. Buka terminal pada folder project.
+3. Jalankan: composer install
+4. Jika file .env belum ada, salin .env.example menjadi .env.
+5. Pastikan konfigurasi database pada .env menggunakan SQLite atau MySQL sesuai komputer.
+   Untuk SQLite: DB_CONNECTION=sqlite dan pastikan file database/database.sqlite tersedia.
+6. Jalankan: php artisan key:generate (hanya jika APP_KEY masih kosong).
+7. Jalankan: php artisan migrate --seed
+8. Jalankan: php artisan storage:link
+   Jika muncul pesan link sudah ada, itu berarti symlink sudah tersedia dan boleh dilewati.
+9. Jalankan: php artisan optimize:clear
+10. Jalankan: php artisan serve
+11. Buka: http://127.0.0.1:8000
+
+LOGIN ADMIN DEMO:
+Email    : admin@example.com
+Password: Admin123!
+
+HALAMAN WEBSITE:
+/                     Company Profile PT Flip
+/login                Login administrator
+/admin                Dashboard administrator
+/admin/konten/profile Profil perusahaan
+/admin/konten/service Produk dan layanan
+/admin/konten/article Artikel dan berita
+/admin/konten/gallery Galeri
+
+FITUR:
+- Login/logout manual berbasis session Laravel (Auth::attempt), password di-hash.
+- Middleware auth melindungi seluruh route admin.
+- CRUD Profil Perusahaan, Produk/Layanan, Artikel/Berita, dan Galeri.
+- Validasi Laravel dan upload gambar ke storage/app/public/flip.
+- Export laporan masing-masing menu ke PDF menggunakan DomPDF.
+- Dashboard ringkasan jumlah konten.
+
+CATATAN:
+- Konten contoh disediakan sebagai data awal dan dapat diedit dari Admin.
+- Informasi layanan/brand perlu ditinjau kembali sebelum dipublikasikan sebagai situs resmi.
+- Untuk deployment, atur APP_ENV=production, APP_DEBUG=false, APP_URL, database,
+  storage permissions, dan jalankan migrasi di server hosting.

@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 1507d8f2-7729-41b8-8b9d-e3f64f186492
+
+cloudResources:
+  collections:
+    ../postman/collections/Rekayasa Web - Laravel API: 1982bb6b-7219-4ca8-b385-2203a4d73bb2
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

@@ -1,0 +1,15 @@
+PETUNJUK INSTALASI PT FLIP
+
+1. Ekstrak seluruh isi ZIP ini ke folder BARU, misalnya C:\laragon\www\pt-flip.
+2. Buka folder pt-flip di VS Code. Pastikan file artisan dan composer.json terlihat langsung di Explorer.
+3. Jalankan composer install.
+4. Salin .env.example menjadi .env (jika .env belum ada).
+5. Jalankan php artisan key:generate.
+6. Periksa konfigurasi DB di .env, lalu jalankan php artisan migrate --seed.
+7. Jalankan php artisan storage:link (jika link sudah ada, tidak perlu diulang).
+8. Jalankan php artisan optimize:clear.
+9. Jalankan php artisan serve.
+10. Buka http://127.0.0.1:8000/ untuk Company Profile PT Flip.
+11. Buka http://127.0.0.1:8000/admin untuk Dashboard Admin PT Flip.
+
+PENTING: Jangan jalankan php artisan serve dari folder project lama. Terminal harus berada di folder baru yang berisi file artisan dan composer.json.

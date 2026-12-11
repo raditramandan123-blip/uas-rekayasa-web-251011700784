@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/register"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "User Postman",
+      "email": "{{testEmail}}",
+      "password": "{{testPassword}}",
+      "password_confirmation": "{{testPassword}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Register berhasil (201)', function () { pm.response.to.have.status(201); });
+      const json = pm.response.json();
+      if (json.access_token) pm.collectionVariables.set('token', json.access_token);
+      if (json.data && json.data.id) pm.collectionVariables.set('userId', String(json.data.id));
+    language: text/javascript
+order: 1000

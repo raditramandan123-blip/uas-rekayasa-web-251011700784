@@ -1,0 +1,27 @@
+PROJECT UAS REKAYASA WEB - NIM 251011700784
+Kategori: Data Agenda Kegiatan (digit akhir NIM 4)
+Folder: uas-rekayasa-web-251011700784
+Database: db_uas_nim
+
+PERSYARATAN: PHP 8.3+, Composer, MySQL/Laragon.
+
+LANGKAH:
+1. Ekstrak folder ZIP. Buka folder uas-rekayasa-web-251011700784 di VS Code.
+2. Jalankan Laragon, start Apache dan MySQL.
+3. Buka phpMyAdmin, buat database db_uas_nim dengan collation utf8mb4_unicode_ci.
+4. Salin .env.example menjadi .env. Pastikan DB_DATABASE=db_uas_nim, DB_USERNAME=root dan DB_PASSWORD kosong (sesuaikan jika MySQL kamu memakai password).
+5. Buka terminal di folder project, jalankan: composer install
+6. Jalankan: php artisan key:generate
+7. Jalankan: php artisan optimize:clear
+8. Jalankan: php artisan migrate --seed
+9. Jalankan: php artisan storage:link
+10. Jalankan: php artisan serve
+11. Buka http://127.0.0.1:8000
+
+LOGIN ADMIN:
+Username: admin
+Password: Admin123!
+
+FITUR: halaman publik, login admin, CRUD Agenda Kegiatan, upload gambar, validasi, pencarian, pagination, export PDF.
+
+Jika composer install meminta ekstensi PHP, aktifkan extension yang disebutkan pada php.ini Laragon lalu restart terminal. Jangan menghapus folder vendor.

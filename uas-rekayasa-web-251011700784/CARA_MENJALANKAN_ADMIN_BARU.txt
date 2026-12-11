@@ -1,0 +1,37 @@
+PANDUAN MENJALANKAN COMPANY PROFILE PT FLIP
+
+1. Ekstrak ZIP dan buka folder project yang berisi file artisan di VS Code.
+2. Jika vendor belum ada, jalankan: composer install
+3. Jika .env belum ada, salin .env.example menjadi .env.
+4. Pastikan DB_CONNECTION=sqlite dan file database/database.sqlite tersedia,
+   atau atur koneksi MySQL Laragon di file .env.
+5. Jalankan satu per satu:
+   php artisan key:generate
+   php artisan migrate --seed
+   php artisan storage:link
+   php artisan optimize:clear
+   php artisan serve
+6. Buka http://127.0.0.1:8000
+7. Login admin di http://127.0.0.1:8000/login
+
+AKUN ADMIN DEMO
+Email    : admin@example.com
+Password : Admin123!
+
+MENU ADMIN
+- Dashboard
+- Profil Perusahaan
+- Produk & Layanan
+- Artikel & Berita
+- Galeri
+- Data Admin/User
+
+Setiap menu konten memiliki fitur tambah, edit, hapus, upload gambar, validasi,
+dan export PDF. Pastikan konten berstatus Published untuk ditampilkan di website.
+
+CATATAN
+- Jangan jalankan php artisan migrate:fresh karena menghapus seluruh data.
+- Ganti password demo setelah berhasil login.
+- Pastikan ekstensi PHP yang dibutuhkan Laravel dan DomPDF aktif di Laragon.
+- Jika perintah artisan menampilkan error ekstensi PHP, aktifkan ekstensi yang
+  disebutkan melalui Menu Laragon > PHP > Extensions, lalu restart Laragon.

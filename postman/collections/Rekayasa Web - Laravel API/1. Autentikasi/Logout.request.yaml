@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/api/logout"
+method: POST
+headers:
+  Accept: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Logout berhasil (200)', function () { pm.response.to.have.status(200); });
+      pm.collectionVariables.unset('token');
+    language: text/javascript
+order: 3000

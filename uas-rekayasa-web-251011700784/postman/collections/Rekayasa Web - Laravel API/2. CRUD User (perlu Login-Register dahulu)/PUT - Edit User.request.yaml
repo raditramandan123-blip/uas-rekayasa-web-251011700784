@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{baseUrl}}/api/users/{{userId}}"
+method: PUT
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "User Diperbarui",
+      "phone": "089876543210",
+      "address": "Bandung"
+    }
+order: 4000

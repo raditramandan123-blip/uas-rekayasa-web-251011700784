@@ -1,0 +1,21 @@
+PERBAIKAN PROYEK LARAVEL
+
+Isi ZIP ini adalah file yang diperbaiki/ditambahkan. ZIP tidak menyertakan .env, vendor, node_modules, atau database agar kredensial dan data lokal Anda tidak tertimpa.
+
+CARA MEMASANG:
+1. Cadangkan folder proyek Laravel terlebih dahulu.
+2. Ekstrak isi ZIP ini ke folder utama proyek Laravel (folder yang berisi file artisan).
+3. Jika Windows bertanya apakah file yang sama ingin diganti, pilih Replace untuk file-file yang ada.
+4. Jangan hapus atau ganti file .env milik Anda.
+5. Buka terminal pada folder proyek, lalu jalankan:
+   php artisan optimize:clear
+   php artisan migrate
+   php artisan route:list
+   php artisan serve
+6. Buka http://127.0.0.1:8000
+
+CATATAN:
+- Migrasi baru menambahkan kolom phone, address, dan role ke tabel users tanpa menghapus tabel/data lama.
+- Endpoint /api/users tetap memakai middleware auth:sanctum. Login API melalui POST /api/login untuk mendapatkan Bearer token.
+- Proyek ini memakai Laravel 13 dan membutuhkan PHP 8.3 atau lebih baru, sesuai composer.json.
+- Untuk menjalankan tes penuh di komputer Anda, pastikan ekstensi PHP yang dibutuhkan Laravel/PHPUnit sudah aktif.

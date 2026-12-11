@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{baseUrl}}/api/login"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{testEmail}}",
+      "password": "{{testPassword}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Login berhasil (200)', function () { pm.response.to.have.status(200); });
+      const json = pm.response.json();
+      if (json.access_token) pm.collectionVariables.set('token', json.access_token);
+    language: text/javascript
+order: 2000
