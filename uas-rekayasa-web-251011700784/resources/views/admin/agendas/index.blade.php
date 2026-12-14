@@ -37,7 +37,7 @@
                         <td>{{ $agenda->id }}</td>
                         <td>
                             @if($agenda->gambar)
-                                <img src="{{ asset('storage/'.$agenda->gambar) }}"
+                                <img src="{{ \Illuminate\Support\Str::startsWith($agenda->gambar, ['http://', 'https://']) ? $agenda->gambar : asset('storage/'.$agenda->gambar) }}"
                                      alt="Gambar {{ $agenda->nama_kegiatan }}"
                                      style="width:72px;height:52px;object-fit:cover"
                                      class="rounded">
